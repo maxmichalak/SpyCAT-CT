@@ -51,26 +51,62 @@ For external validation, the same thresholds were applied to ten Coronacases sca
 
 **Limitations.** Only synthetic overlays with clean neighboring slices were evaluated. Performance on genuine identifiers and text repeated across slices remains unknown.
 
-## Usage
+## How to use
 
-The reported rates can be recalculated with `python benchmarks/summary.py` without scans or model weights.
+### Explore the results
 
-<details>
-<summary>Training and evaluation with Python 3.11</summary>
+Run this command from the repository root to recalculate sensitivity and false-positive rates from the saved counts. Only Python is required.
 
-CT volumes in Hounsfield units are expected at `data/raw/<id>/<id>_CT.nii.gz`. The commands below are run from the repository root. CUDA device 0 is used by default for evaluation.
+```bash
+python benchmarks/summary.py
+```
+
+### Train and evaluate SpyCAT-CT
+
+CT scans and pretrained weights are not included. The following steps cover training and evaluation on a dataset of CT volumes.
+
+**1. Install dependencies** in a Python 3.11 environment.
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+**2. Prepare the data.** Place one 3D NIfTI volume in Hounsfield units per patient under `data/raw/`. Each folder name must match the file prefix. Axial slices must be 512 × 512 pixels after reorientation.
+
+```text
+data/raw/
+├── case001/case001_CT.nii.gz
+├── case002/case002_CT.nii.gz
+└── ...
+```
+
+```bash
 python preproc/preprocessing.py
+```
+
+Normalized volumes are saved to `data/processed/`. Keep the patient folders unchanged across training and evaluation so the same split is used.
+
+**3. Train the VQ-VAE first, then the Transformer.** The VQ-VAE checkpoint is loaded automatically in the second stage.
+
+```bash
 python vae/run_vae.py --batch_size 4
 python transf/run_transf.py --mode FIT --batch_size 8
+```
+
+**4. Evaluate detection.** Each eligible slice is evaluated with and without synthetic text. The following commands use the two configurations reported above. Evaluation defaults to `cuda:0`. Add `--device cpu` for CPU inference.
+
+```bash
 python transf/evaluate_burn_in.py --fast_eval --target_sensitivity 1.0 --replacement_threshold 0.003 --mean_window_size 80 --output_dir results/difference
 python transf/evaluate_burn_in.py --fast_eval --target_sensitivity 1.0 --replacement_threshold 0.002 --mean_window_size 85 --output_dir results/surprisal
 ```
 
-The difference score was taken from the first evaluation and the surprisal score from the second. 
+**5. Read the reports.** Both scores are calculated in each run. Use the indicated row for each configuration.
 
-</details>
+| Score | Report | Row |
+|---|---|---|
+| Difference | `results/difference/sensitivity_1.0/window_80/report.md` | `max_mean_difference` |
+| Surprisal | `results/surprisal/sensitivity_1.0/window_85/report.md` | `max_mean_surprisal` |
+
+Scores are cached. Use a new `--output_dir` when changing the dataset, checkpoints or inference settings.
 
 *The comparison panels and enlarged crop are from the master’s thesis. They were generated from NLSTseg scans (Chen et al.) with synthetic text, model outputs and annotations. The original SpyCAT code retains its upstream rights.*
