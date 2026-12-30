@@ -1,0 +1,10 @@
+dataset,method,validation_target,window_px,replacement_threshold,decision_threshold,tp,fn,fp,tn
+NLSTseg,EasyOCR,fixed,,,,12699,3367,4283,11783
+NLSTseg,beta-VAE,1.00,85,,,16063,3,15259,807
+NLSTseg,difference,1.00,80,0.003,0.030595805,16059,7,1212,14854
+NLSTseg,surprisal,1.00,85,0.002,2.8519053,16065,1,1410,14656
+NLSTseg,beta-VAE,0.99,85,,,15928,138,11148,4918
+NLSTseg,difference,0.99,80,0.003,0.067581043,15935,131,49,16017
+NLSTseg,surprisal,0.99,85,0.002,3.9267704,15918,148,52,16014
+Coronacases,difference,1.00,80,0.003,0.030596,2570,1,389,2182
+Coronacases,surprisal,1.00,85,0.003,2.851905,2567,4,411,2160
