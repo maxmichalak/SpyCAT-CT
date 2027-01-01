@@ -14,7 +14,7 @@ Patient identifiers can remain visible in CT images after metadata removal. [Spy
 
 | Input | VQ-VAE reconstruction | After token correction | Difference | Surprisal |
 |:---:|:---:|:---:|:---:|:---:|
-| ![Input](docs/spycat-input.png) | ![VQ-VAE reconstruction](docs/spycat-vq.png) | ![After token correction](docs/spycat-corrected.png) | ![Difference](docs/spycat-difference.png) | ![Surprisal](docs/spycat-surprisal.png) |
+| <img src="docs/spycat-input.png" width="160" alt="Input"> | <img src="docs/spycat-vq.png" width="160" alt="VQ-VAE reconstruction"> | <img src="docs/spycat-corrected.png" width="160" alt="After token correction"> | <img src="docs/spycat-difference.png" width="160" alt="Difference"> | <img src="docs/spycat-surprisal.png" width="160" alt="Surprisal"> |
 
 The synthetic text near the upper edge was detected by both SpyCAT scores. The text is outlined in magenta, and both green scoring windows overlap it. The difference map shows where the reconstruction changed after token correction.
 
@@ -22,8 +22,8 @@ The synthetic text near the upper edge was detected by both SpyCAT scores. The t
 
 | Input | EasyOCR | β-VAE | SpyCAT difference | SpyCAT surprisal |
 |:---:|:---:|:---:|:---:|:---:|
-| ![Input, overlay](docs/overlay-input_groundtruth.png) | ![EasyOCR, overlay](docs/overlay-ocr.png) | ![Beta-VAE, overlay](docs/overlay-beta_difference.png) | ![Difference, overlay](docs/overlay-spy_difference.png) | ![Surprisal, overlay](docs/overlay-surprisal.png) |
-| ![Input, clean](docs/clean-input_groundtruth.png) | ![EasyOCR, clean](docs/clean-ocr.png) | ![Beta-VAE, clean](docs/clean-beta_difference.png) | ![Difference, clean](docs/clean-spy_difference.png) | ![Surprisal, clean](docs/clean-surprisal.png) |
+| <img src="docs/overlay-input_groundtruth.png" width="160" alt="Input, overlay"> | <img src="docs/overlay-ocr.png" width="160" alt="EasyOCR, overlay"> | <img src="docs/overlay-beta_difference.png" width="160" alt="Beta-VAE, overlay"> | <img src="docs/overlay-spy_difference.png" width="160" alt="Difference, overlay"> | <img src="docs/overlay-surprisal.png" width="160" alt="Surprisal, overlay"> |
+| <img src="docs/clean-input_groundtruth.png" width="160" alt="Input, clean"> | <img src="docs/clean-ocr.png" width="160" alt="EasyOCR, clean"> | <img src="docs/clean-beta_difference.png" width="160" alt="Beta-VAE, clean"> | <img src="docs/clean-spy_difference.png" width="160" alt="Difference, clean"> | <img src="docs/clean-surprisal.png" width="160" alt="Surprisal, clean"> |
 
 **Top row.** The small synthetic text near the lower edge was missed by EasyOCR but detected by the β-VAE and both SpyCAT scores. The reference location is outlined in magenta. Green boxes mark the highest-scoring windows on slices classified as positive.
 
